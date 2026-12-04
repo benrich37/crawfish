@@ -164,7 +164,22 @@ Results remain exact only for selections the point group maps onto themselves: t
 
 ## Creating your own `ElecData`
 
-### Required
+### From atomic-orbital matrices (tight-binding codes)
+
+If your code gives the orbital overlap and Hamiltonian (e.g. xTB through `tblite`, DFTB+ through its API callbacks), use
+```python
+edata = ElecData.from_matrices(structure, atom_orb_labels_dict, s_tuv, h_tuv, c_tuj, e_tj, occ_tj)
+```
+with `s_tuv`, `h_tuv` of shape (nstates, nproj, nproj), the band coefficients `c_tuj` (psi_j = sum_u c_uj phi_u), and
+`e_tj`, `occ_tj` (per state in [0, 1]). One Gamma-point state is the default; pass `nspin`, `kfolding`, `ks_t`, `wk_t` for
+more, and `mu` to measure H from the Fermi level. The matrices are used exactly, as JDFTx's AO dumps are (`use_ao_matrices`):
+in the Löwdin orbitals by default, in the bare orbitals with `edata.los_orbs = False`. It raises if `h c != s c e` (for
+example a core Hamiltonian passed for the converged one) and if a species is not contiguous in `structure`. See its
+docstring for the orbital order.
+
+### From projections
+
+#### Required
 
 1. Collect (or artificially construct) the following objects:
    - A pymatgen `Structure` of your system. It is critical that the species in this structure are ordered by their atomic number.
@@ -180,7 +195,7 @@ Results remain exact only for selections the point group maps onto themselves: t
 6. Set `wk_t` (ie `edata.wk_t = np.ones(edata.nstates)*(2/edata.nspin)/np.prod(edata.kfolding)`). If you are unsure, just make sure they sum to 2.
 7. Set the fermi level as `edata.mu` (if you are going to set `occ_tj` explicitly, this step becomes optional but is still useful for plotting).
 
-### Optional
+#### Optional
 
 8. If you have the state/band occupation, set it as `edata.occ_tj`, per state in [0, 1]. Otherwise, it will be calculated for you using `edata.broadening` and `edata.broadening_type`.
 

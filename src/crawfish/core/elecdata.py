@@ -64,6 +64,7 @@ import warnings
 from scipy.special import erfc
 from crawfish.io.general import safe_load, read_file
 import shutil
+import tempfile
 
 warnings.simplefilter("ignore", category=NumbaDeprecationWarning)
 warnings.simplefilter("ignore", category=NumbaPendingDeprecationWarning)
@@ -817,7 +818,10 @@ class ElecData:
 
     @property
     def ao_matrices_used(self) -> bool:
-        """Return True if the signed matrices come from JDFTx's AO dumps (see use_ao_matrices)."""
+        """Return True if the signed matrices come from JDFTx's AO dumps, or from AO matrices set by from_matrices
+        (see use_ao_matrices)."""
+        if not self.jdftx:
+            return bool(self.use_ao_matrices and self._ao_s_t_uv is not None and self._ao_h_t_uv is not None)
         return bool(
             self.jdftx and self.use_ao_matrices and self.aooverlapfile_filepath is not None
             and self.aohamiltonianfile_filepath is not None and self.bandprojfile_is_complex
@@ -1808,8 +1812,10 @@ class ElecData:
 
     @property
     def bandprojfile_is_ortho(self) -> bool:
-        """Return True if JDFTx orthonormalized the orbitals before projecting (band-projection-params yes ...)."""
-        return "ortho-orbital-projections" in read_file(self.bandfile_header_filepath)[0]
+        """Return True if JDFTx orthonormalized the orbitals before projecting (band-projection-params yes ...).
+
+        Always False for non-JDFTx data: user projections are onto the bare orbitals."""
+        return bool(self.jdftx) and "ortho-orbital-projections" in read_file(self.bandfile_header_filepath)[0]
 
     @property
     def lti_allowed(self) -> bool:
@@ -1923,12 +1929,103 @@ class ElecData:
 
     @classmethod
     def as_empty(cls) -> ElecData:
-        """Create an empty ElecData instance.
+        """Create an empty, non-JDFTx ElecData instance, caching in a new temporary directory.
 
-        Create an empty ElecData instance.
+        Fill it with the setters (see the README, "Creating your own ElecData"), or use from_matrices.
         """
-        instance = ElecData(calc_dir=None)
-        return instance
+        return cls(calc_dir=None, jdftx=False)
+
+    @classmethod
+    def from_matrices(
+        cls,
+        structure: Structure,
+        atom_orb_labels_dict: dict[str, list[str]],
+        s_tuv: np.ndarray,
+        h_tuv: np.ndarray,
+        c_tuj: np.ndarray,
+        e_tj: np.ndarray,
+        occ_tj: np.ndarray,
+        nspin: int = 1,
+        kfolding: list[int] | None = None,
+        ks_t: np.ndarray | None = None,
+        wk_t: np.ndarray | None = None,
+        mu: float | None = None,
+    ) -> ElecData:
+        """Create an ElecData from atomic-orbital matrices, e.g. of a tight-binding code (xTB, DFTB).
+
+        Parameters
+        ----------
+        structure : Structure
+            The atoms, with each species contiguous (as JDFTx orders them).
+        atom_orb_labels_dict : dict[str, list[str]]
+            Orbital labels per element, in the order of the matrices within each atom (JDFTx's real orbitals:
+            ["s", "py", "pz", "px"], then "dxy", "dyz", "dz2", "dxz", "dx2-y2"). The orbitals run atom by atom in
+            the order of `structure`; they must be real (no i^l phase).
+        s_tuv, h_tuv : np.ndarray, (nstates, nproj, nproj)
+            <phi_u|phi_v> and <phi_u|H|phi_v> per state. H is the Hamiltonian whose eigenvectors are c_tuj (for SCC
+            codes the converged Fock matrix, not a core Hamiltonian), in Hartree.
+        c_tuj : np.ndarray, (nstates, nproj, nbands)
+            Band coefficients, psi_j = sum_u c_uj phi_u, normalized: c^dag s c = 1 and h c = s c diag(e).
+        e_tj, occ_tj : np.ndarray, (nstates, nbands)
+            Eigenvalues (Hartree) and occupations per state in [0, 1] (a closed-shell code's fillings / 2).
+        nspin, kfolding, ks_t, wk_t
+            States run spin-major, then over the k-mesh: nstates = nspin * prod(kfolding). The defaults are one
+            Gamma point; ks_t (reduced coordinates) is needed for more k-points. wk_t carries the spin factor and
+            defaults to 2 / nstates (an unreduced mesh).
+        mu : float, optional
+            Fermi level in Hartree. Without it norm_eigs_for_h is off and H keeps the code's energy zero (in the
+            Löwdin basis that only moves on-site terms).
+
+        The matrices take the place of JDFTx's AO dumps (use_ao_matrices): exact, with the Löwdin orbitals
+        phi S^-1/2 when los_orbs is True (the default) and the bare orbitals when it is False. Caches go to a new
+        temporary directory, so data of different calculations can't share a cache.
+        """
+        s_tuv, h_tuv, c_tuj = (np.asarray(m, dtype=np.complex128) for m in (s_tuv, h_tuv, c_tuj))
+        e_tj, occ_tj = np.asarray(e_tj, dtype=np.float64), np.asarray(occ_tj, dtype=np.float64)
+        nstates, nproj, nbands = c_tuj.shape
+        kfolding = [1, 1, 1] if kfolding is None else list(kfolding)
+        names = [site.species_string for site in structure]
+        if s_tuv.shape != (nstates, nproj, nproj) or h_tuv.shape != s_tuv.shape:
+            raise ValueError(f"s_tuv and h_tuv must have shape {(nstates, nproj, nproj)} (from c_tuj)")
+        if e_tj.shape != (nstates, nbands) or occ_tj.shape != e_tj.shape:
+            raise ValueError(f"e_tj and occ_tj must have shape {(nstates, nbands)} (from c_tuj)")
+        if nstates != nspin * int(np.prod(kfolding)):
+            raise ValueError(f"{nstates} states, but nspin * prod(kfolding) = {nspin * int(np.prod(kfolding))}")
+        if ks_t is None and int(np.prod(kfolding)) > 1:
+            raise ValueError("ks_t is needed for more than one k-point")
+        if sum(1 for i, n in enumerate(names) if i == 0 or n != names[i - 1]) != len(set(names)):
+            raise ValueError(f"Each species must be contiguous in the structure (orbital indexing assumes it): {names}")
+        if nproj != sum(len(atom_orb_labels_dict[n]) for n in names):
+            raise ValueError(f"{nproj} orbitals, but atom_orb_labels_dict gives {sum(len(atom_orb_labels_dict[n]) for n in names)}")
+        if occ_tj.min() < -1e-6 or occ_tj.max() > 1 + 1e-6:
+            raise ValueError("occ_tj must be per state in [0, 1]; divide a closed-shell code's fillings by 2")
+        # Catches a core Hamiltonian passed for the converged one (tblite's "hamiltonian-matrix") and unnormalized c
+        sc_tuj = s_tuv @ c_tuj
+        tol = 1e-5 * max(1.0, float(np.abs(e_tj).max()))
+        if np.abs(h_tuv @ c_tuj - sc_tuj * e_tj[:, None, :]).max() > tol:
+            raise ValueError("h c != s c diag(e): h_tuv is not the Hamiltonian of these bands (a core Hamiltonian?)")
+        if np.abs(c_tuj.conj().transpose(0, 2, 1) @ sc_tuj - np.eye(nbands)).max() > 1e-5:
+            raise ValueError("c^dag s c != 1: the band coefficients are not s-normalized")
+        edata = cls.as_empty()
+        edata.structure = structure
+        edata.atom_orb_labels_dict = atom_orb_labels_dict
+        edata.user_proj_tju = np.asarray(sc_tuj.transpose(0, 2, 1), dtype=COMPLEX_DTYPE)  # <phi_u|psi_j>, as JDFTx's
+        edata.nspin = nspin
+        edata.kfolding = kfolding
+        edata.ks_t = np.zeros((nstates, 3), dtype=REAL_DTYPE) if ks_t is None else np.asarray(ks_t, dtype=REAL_DTYPE)
+        edata.wk_t = np.full(nstates, 2 / nstates, dtype=REAL_DTYPE) if wk_t is None else np.asarray(wk_t, dtype=REAL_DTYPE)
+        edata.e_tj = np.asarray(e_tj, dtype=REAL_DTYPE)
+        edata.occ_tj = np.asarray(occ_tj, dtype=REAL_DTYPE)
+        edata._ao_s_t_uv = np.asarray(s_tuv, dtype=COMPLEX_DTYPE)
+        edata._ao_h_t_uv = np.asarray(h_tuv, dtype=COMPLEX_DTYPE)
+        edata._complex_bandprojs = True
+        if mu is None:
+            edata._norm_eigs_for_h = False
+        else:
+            edata.mu = mu
+        edata._init_caches()  # the settings string may have changed
+        edata.alloc_elec_data()
+        return edata
 
     def __init__(
             self, calc_dir: Path, prefix: str | None = None, jdftx: bool = True, use_cache_default: bool | None = None,
@@ -1961,7 +2058,10 @@ class ElecData:
                 self._set_backup_files_paths()
                 self.alloc_elec_data()
         else:
-            self.calc_dir = calc_dir
+            self.jdftx = False
+            # No calculation directory to cache in: a fresh one, so no other data's cache can be picked up
+            self.calc_dir = Path(tempfile.mkdtemp(prefix="crawfish_")) if calc_dir is None else Path(calc_dir)
+            self.cache_dir = self.calc_dir / ".crawfish_cache"
         self.autosave_cache = autosave_cache
         self._init_caches()
         self.use_cache_default = use_cache_default
@@ -2066,7 +2166,10 @@ class ElecData:
     #######
 
     def alloc_elec_data(self):
-        self._set_proj_tju()
+        if self.jdftx:
+            self._set_proj_tju()
+        else:
+            self._proj_tju = self.user_proj_tju.copy()
         if self._untrimmed_bands is not None:
             # _set_proj_tju reloaded every band, so undo an earlier trim_excess_bands. Arrays a setter reset to None
             # are re-derived instead. Before finding F10, the trimmed arrays were indexed with untrimmed band indices.
