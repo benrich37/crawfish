@@ -217,3 +217,9 @@ docstring for the orbital order.
    ```
 
 To install from source instead (for the examples and tests, or to edit the code), do step 2, clone this repo, and run `pip install .` in it.
+
+## Versions
+
+Released versions start at 0.1.0 (`co-crawfish` on PyPI, tag `v0.1.0`, November 2026). No 1.x version was released and none will be: the version after the 0.x series is 2.0.0.
+
+**"Crawfish (Version 1.0.0)" in earlier citations** means the unreleased development code of 2025, when this repository's citation file carried that number. It is cited that way in N. Karimitari et al., *ACS Materials Lett.* 2025, 7 (12), [doi:10.1021/acsmaterialslett.5c00857](https://doi.org/10.1021/acsmaterialslett.5c00857). The tag `legacy-v1.0.0` marks that code (commit `6543260`, the state of `master` from June 2025 to October 2026). It predates the fixes F1 to F21 of `notes/theory_audit.md`, so its spectra differ from those of 0.1.0 and later. To reproduce results obtained with it, check out that tag.

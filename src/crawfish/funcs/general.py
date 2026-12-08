@@ -223,6 +223,10 @@ def _get_generic_spectrum_helper(edata, weights_sabcj, erange, spin_pol, sig, re
         erange, spectrum = get_generic_gsmear_spectrum(edata, weights_sabcj, erange, spin_pol, sig, res=res)
     elif not edata.lti_allowed:
         raise ValueError("LTI is not allowed for this ElecData object due to incomplete k-point data.")
+    # TODO: raise a warning or error when lti is requested on a single k-point calculation (kfolding 1 1 1, e.g. a
+    # Gamma-only molecule). Every tetrahedron is then degenerate, libtetrabz gives zero weight at every energy, and
+    # the spectrum comes back all zeros silently, since lti_allowed is still True (seen 2026-12-05 on Patty's free
+    # iminium calcs). Possibly make ElecData.lti_allowed False there instead.
     else:
         erange, spectrum = get_generic_lti_spectrum(
             edata, weights_sabcj, erange, spin_pol, res=res, rattle_eigenvals=rattle_eigenvals
