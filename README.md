@@ -202,3 +202,9 @@ Results remain exact only for selections the point group maps onto themselves: t
    ```
 
 To install from source instead (for the examples and tests, or to edit the code), do step 2, clone this repo, and run `pip install .` in it.
+
+## Versions
+
+**Version 1.0.0 is not a release.** It is the number the 2025 development code carried in this repository's citation file, and that code is cited as "Crawfish (Version 1.0.0)" in N. Karimitari et al., *ACS Materials Lett.* 2025, 7 (12), [doi:10.1021/acsmaterialslett.5c00857](https://doi.org/10.1021/acsmaterialslett.5c00857). The tag `v1.0.0` marks the code that citation pointed to when the paper was published (commit `6543260`, the state of `master` from June 2025 to October 2026). It predates the theory-audit fixes (`notes/theory_audit.md`, findings F1 onward), so its spectra differ from those of every released version. It is not on PyPI; to reproduce results obtained with it, check out the tag.
+
+**Releases** are numbered 0.1.0 (November 2026, the first with the fixes) and, after it, 2.0.0 and up. The 1.x numbers are skipped so that every later release sorts after the cited 1.0.0.
