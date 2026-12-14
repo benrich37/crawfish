@@ -118,4 +118,11 @@ RESULT_CHANGES: list[ResultChange] = [
         description="pCOBI factor 2 (F16), finer default energy grid (F17), |projection|^2 files read as "
         "amplitudes (F18), HOMO-LUMO midpoint as mu without smearing (F20); notes/theory_audit.md",
     ),
+    ResultChange(
+        commit="6f486e54a8da5f8d0685682003260cca87c45e3d",
+        version="2.0.0",
+        stage="matrices",
+        description="Hybrid-functional runs ignore aoOverlap/aoHamiltonian (no exact exchange in JDFTx's "
+        "aoHamiltonian outside fixed-H runs) and use band sums",
+    ),
 ]
