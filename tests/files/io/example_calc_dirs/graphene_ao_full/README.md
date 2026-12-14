@@ -1,10 +1,14 @@
 # graphene_ao_full / graphene_ao_pg / graphene_ao_full_nonortho
 
-Made 2026-11-16 to test crawfish's reading of JDFTx's exact atomic-orbital matrices (`dump End AO`: files
+Made 2026-12-13 to test crawfish's reading of JDFTx's exact atomic-orbital matrices (`dump End AOmatrices`: files
 `aoOverlap` = <phi|O|phi> and `aoHamiltonian` = <phi|H|phi>, one column-major complex128 nOrbitals x nOrbitals
-matrix per state; `ElecData.use_ao_matrices`). The dump comes from the JDFTx branch `lowdin_dumps` at `e81d53b0`,
-built in `~/Desktop/jdftx_hold/build_lowdin_dumps_claude`. Each run was
-`~/Desktop/jdftx_hold/build_lowdin_dumps_claude/jdftx -c 8 -i in -o out -d` (3 to 12 s).
+matrix per state; `ElecData.use_ao_matrices`). The dump comes from upstream JDFTx master at `77f17c04` (the merge of
+PR #462), built in `~/Desktop/jdftx_hold/build_master`; its outfiles print git hash `19647f2f` because that build's
+`config.h` is from an older configure. Each run was `~/Desktop/jdftx_hold/build_master/jdftx -c 8 -i in -o out -d`
+(under 11 s). They replace the 2026-11-16 files from the pre-merge branch `lowdin_dumps` at `e81d53b0` (`dump End
+AO`, which upstream JDFTx and pymatgen reject): `aoOverlap` is bit-identical, `aoHamiltonian` and `eigenvals` agree
+to 2e-9, and `bandProjections` differ only in band phases (comparison in
+`~/Desktop/jdftx_hold/ao_matrices_upstream/fixtures/`).
 
 All three are ideal graphene (the geometry of `graphene_zspin_*`) with the SG15 norm-conserving
 `C_ONCV_PBE-1.0.upf` pseudopotential at 30 Ha, PBE, no-spin, a 6x6x1 mesh, 16 bands and Fermi smearing of

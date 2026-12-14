@@ -166,7 +166,7 @@ def test_elecdata_cache_validation(tmp_path, capsys):
     edata = ElecData(calc_dir)
     _ = edata.h_uu
     stamp = json.loads((edata.cache_dir / CACHE_STAMP_FILENAME).read_text())
-    # sym (JDFTx's symmetry operations, finding F12) and the AO matrices (`dump End AO`) are optional and missing
+    # sym (JDFTx's symmetry operations, finding F12) and the AO matrices (`dump End AOmatrices`) are optional and missing
     # here; they are stamped as absent
     assert set(stamp["source_files"]) == {
         "bandProjections", "eigenvals", "out", "kPts", "fillings", "sym", "aoOverlap", "aoHamiltonian"

@@ -1,8 +1,8 @@
 
-*************** JDFTx 1.7.0 (git hash b1829b81) ***************
+*************** JDFTx 1.7.0 (git hash 19647f2f) ***************
 
-Start date and time: Mon Nov 16 13:45:59 2026
-Executable /Users/richb/Desktop/jdftx_hold/build_lowdin_dumps_claude/jdftx with command-line: -c 8 -i in -o out -d
+Start date and time: Sun Dec 13 22:06:32 2026
+Executable /Users/richb/Desktop/jdftx_hold/build_master/jdftx with command-line: -c 8 -i in -o out -d
 Running on hosts (process indices):  Bens-MacBook-Pro-4.local (0)
 Divided in process groups (process indices):  0 (0)
 Resource initialization completed at t[s]:      0.00
@@ -18,7 +18,7 @@ coords-type Lattice
 core-overlap-check none
 coulomb-interaction Periodic
 davidson-band-ratio 1.1
-dump End BandEigs BandProjections Fillings Symmetries Kpoints AO
+dump End BandEigs BandProjections Fillings Symmetries Kpoints AOmatrices
 dump-name $VAR
 elec-cutoff 30
 elec-eigen-algo Davidson
@@ -210,14 +210,14 @@ Initializing wave functions:  linear combination of atomic orbitals
 Note: number of bands (16) exceeds available atomic orbitals (8)
 C pseudo-atom occupations:   s ( 2 )  p ( 2 )
 	FillingsUpdate:  mu: -0.081356036  nElectrons: 8.000000
-LCAOMinimize: Iter:   0  F: -11.3068583228488908  |grad|_K:  8.331e-04  alpha:  1.000e+00
+LCAOMinimize: Iter:   0  F: -11.3068583228488997  |grad|_K:  8.331e-04  alpha:  1.000e+00
 	FillingsUpdate:  mu: -0.088220809  nElectrons: 8.000000
-LCAOMinimize: Iter:   1  F: -11.3074362278489300  |grad|_K:  3.522e-05  alpha:  9.210e-01  linmin:  9.090e-02  cgtest: -8.605e-01  t[s]:      0.45
+LCAOMinimize: Iter:   1  F: -11.3074362278489318  |grad|_K:  3.522e-05  alpha:  9.210e-01  linmin:  9.090e-02  cgtest: -8.605e-01  t[s]:      0.40
 	FillingsUpdate:  mu: -0.088193773  nElectrons: 8.000000
-LCAOMinimize: Iter:   2  F: -11.3074363028779619  |grad|_K:  3.391e-05  alpha:  7.972e-01  linmin: -9.811e-06  cgtest:  9.657e-01  t[s]:      0.50
+LCAOMinimize: Iter:   2  F: -11.3074363028778766  |grad|_K:  3.391e-05  alpha:  7.972e-01  linmin: -9.812e-06  cgtest:  9.657e-01  t[s]:      0.44
 LCAOMinimize: Encountered beta<0, resetting CG.
 	FillingsUpdate:  mu: -0.087915591  nElectrons: 8.000000
-LCAOMinimize: Iter:   3  F: -11.3074372069789266  |grad|_K:  2.446e-07  alpha:  8.774e-01  linmin: -3.606e-02  cgtest:  3.290e-01  t[s]:      0.55
+LCAOMinimize: Iter:   3  F: -11.3074372069788733  |grad|_K:  2.446e-07  alpha:  8.774e-01  linmin: -3.606e-02  cgtest:  3.290e-01  t[s]:      0.48
 LCAOMinimize: Encountered beta<0, resetting CG.
 LCAOMinimize: Converged (|Delta F|<1.000000e-06 for 2 iters).
 
@@ -239,54 +239,54 @@ LCAOMinimize: Converged (|Delta F|<1.000000e-06 for 2 iters).
 This list may not be complete. Please suggest additional citations or
 report any other bugs at https://github.com/shankar1729/jdftx/issues
 
-Initialization completed successfully at t[s]:      0.55
+Initialization completed successfully at t[s]:      0.48
 
 
 -------- Electronic minimization -----------
 	FillingsUpdate:  mu: -0.087915591  nElectrons: 8.000000
-ElecMinimize: Iter:   0  F: -11.307437206978920  |grad|_K:  6.392e-04  alpha:  1.000e+00
+ElecMinimize: Iter:   0  F: -11.307437206978877  |grad|_K:  6.392e-04  alpha:  1.000e+00
 	FillingsUpdate:  mu: -0.026315703  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 1
-ElecMinimize: Iter:   1  F: -11.389724079085223  |grad|_K:  2.149e-04  alpha:  6.167e-01  linmin:  1.567e-03  t[s]:      0.68
+ElecMinimize: Iter:   1  F: -11.389724079086413  |grad|_K:  2.149e-04  alpha:  6.167e-01  linmin:  1.567e-03  t[s]:      0.60
 	FillingsUpdate:  mu: -0.019083347  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 1.36
-ElecMinimize: Iter:   2  F: -11.398210269470162  |grad|_K:  1.065e-04  alpha:  5.631e-01  linmin:  3.292e-04  t[s]:      0.76
+ElecMinimize: Iter:   2  F: -11.398210269470374  |grad|_K:  1.065e-04  alpha:  5.631e-01  linmin:  3.292e-04  t[s]:      0.67
 	FillingsUpdate:  mu: -0.023950755  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 1.8
-ElecMinimize: Iter:   3  F: -11.400517334475527  |grad|_K:  4.007e-05  alpha:  6.276e-01  linmin:  7.058e-04  t[s]:      0.83
+ElecMinimize: Iter:   3  F: -11.400517334475541  |grad|_K:  4.007e-05  alpha:  6.276e-01  linmin:  7.058e-04  t[s]:      0.74
 	FillingsUpdate:  mu: -0.023891684  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.07
-ElecMinimize: Iter:   4  F: -11.400778985653174  |grad|_K:  1.764e-05  alpha:  5.082e-01  linmin:  7.982e-05  t[s]:      0.91
+ElecMinimize: Iter:   4  F: -11.400778985653142  |grad|_K:  1.764e-05  alpha:  5.082e-01  linmin:  7.982e-05  t[s]:      0.81
 	FillingsUpdate:  mu: -0.023143370  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.1
-ElecMinimize: Iter:   5  F: -11.400828581557978  |grad|_K:  7.489e-06  alpha:  4.875e-01  linmin:  6.398e-05  t[s]:      0.99
+ElecMinimize: Iter:   5  F: -11.400828581558063  |grad|_K:  7.489e-06  alpha:  4.875e-01  linmin:  6.398e-05  t[s]:      0.88
 	FillingsUpdate:  mu: -0.023615386  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.13
-ElecMinimize: Iter:   6  F: -11.400838493093728  |grad|_K:  3.522e-06  alpha:  5.454e-01  linmin:  5.643e-05  t[s]:      1.07
+ElecMinimize: Iter:   6  F: -11.400838493093756  |grad|_K:  3.522e-06  alpha:  5.454e-01  linmin:  5.643e-05  t[s]:      0.95
 	FillingsUpdate:  mu: -0.023749370  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.61
-ElecMinimize: Iter:   7  F: -11.400840344080411  |grad|_K:  1.647e-06  alpha:  4.606e-01  linmin:  7.195e-06  t[s]:      1.15
+ElecMinimize: Iter:   7  F: -11.400840344080388  |grad|_K:  1.647e-06  alpha:  4.606e-01  linmin:  7.195e-06  t[s]:      1.03
 	FillingsUpdate:  mu: -0.023661671  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.5
-ElecMinimize: Iter:   8  F: -11.400840784396843  |grad|_K:  7.440e-07  alpha:  4.938e-01  linmin:  8.089e-06  t[s]:      1.22
+ElecMinimize: Iter:   8  F: -11.400840784396880  |grad|_K:  7.440e-07  alpha:  4.938e-01  linmin:  8.090e-06  t[s]:      1.10
 	FillingsUpdate:  mu: -0.023663987  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.55
-ElecMinimize: Iter:   9  F: -11.400840866523644  |grad|_K:  3.574e-07  alpha:  4.526e-01  linmin:  2.085e-07  t[s]:      1.30
+ElecMinimize: Iter:   9  F: -11.400840866523481  |grad|_K:  3.574e-07  alpha:  4.526e-01  linmin:  2.094e-07  t[s]:      1.17
 	FillingsUpdate:  mu: -0.023680239  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.37
-ElecMinimize: Iter:  10  F: -11.400840887633038  |grad|_K:  1.893e-07  alpha:  5.017e-01  linmin:  1.712e-07  t[s]:      1.38
+ElecMinimize: Iter:  10  F: -11.400840887632869  |grad|_K:  1.893e-07  alpha:  5.017e-01  linmin:  1.739e-07  t[s]:      1.24
 	FillingsUpdate:  mu: -0.023671387  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.39
-ElecMinimize: Iter:  11  F: -11.400840893187468  |grad|_K:  8.860e-08  alpha:  4.705e-01  linmin: -1.042e-07  t[s]:      1.46
+ElecMinimize: Iter:  11  F: -11.400840893187366  |grad|_K:  8.860e-08  alpha:  4.705e-01  linmin: -8.975e-08  t[s]:      1.31
 	FillingsUpdate:  mu: -0.023669946  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.42
-ElecMinimize: Iter:  12  F: -11.400840894515804  |grad|_K:  4.715e-08  alpha:  5.133e-01  linmin: -6.207e-08  t[s]:      1.53
-	FillingsUpdate:  mu: -0.023672681  nElectrons: 8.000000
+ElecMinimize: Iter:  12  F: -11.400840894515747  |grad|_K:  4.715e-08  alpha:  5.134e-01  linmin: -2.185e-08  t[s]:      1.38
+	FillingsUpdate:  mu: -0.023672683  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.37
-ElecMinimize: Iter:  13  F: -11.400840894875346  |grad|_K:  2.469e-08  alpha:  4.909e-01  linmin:  1.584e-08  t[s]:      1.61
+ElecMinimize: Iter:  13  F: -11.400840894875488  |grad|_K:  2.470e-08  alpha:  4.912e-01  linmin:  5.840e-08  t[s]:      1.45
 	FillingsUpdate:  mu: -0.023672384  nElectrons: 8.000000
 	SubspaceRotationAdjust: set factor to 2.3
-ElecMinimize: Iter:  14  F: -11.400840894983885  |grad|_K:  1.306e-08  alpha:  5.413e-01  linmin:  1.620e-07  t[s]:      1.69
+ElecMinimize: Iter:  14  F: -11.400840894983826  |grad|_K:  1.304e-08  alpha:  5.400e-01  linmin:  5.287e-08  t[s]:      1.53
 ElecMinimize: Converged (|Delta F|<1.000000e-09 for 2 iters).
 Setting wave functions to eigenvectors of Hamiltonian
 Converging empty states (this may take a while): |deigs|: 2.925e-02
@@ -296,24 +296,24 @@ ion C   0.333333333333333   0.666666666666667   0.500000000000000 0
 ion C   0.666666666666667   0.333333333333333   0.500000000000000 0
 
 # Forces in Lattice coordinates:
-force C  -0.000000000000000  -0.000000000000000   0.000000000000000 0
+force C   0.000000000000000   0.000000000000000   0.000000000000000 0
 force C   0.000000000000000  -0.000000000000000   0.000000000000000 0
 
 # Energy components:
    Eewald =       16.0009767791939836
-       EH =       25.5740007993700580
-     Eloc =      -58.1034008637816086
-      Enl =        0.2703281431019288
+       EH =       25.5740007956551381
+     Eloc =      -58.1034008592711899
+      Enl =        0.2703281405037688
    Epulay =        0.0000001672978610
-      Exc =       -3.5106650864801301
-       KE =        8.3686893772764144
+      Exc =       -3.5106650853898014
+       KE =        8.3686893779888116
 -------------------------------------
-     Etot =      -11.4000706840214896
-       TS =        0.0007702109623945
+     Etot =      -11.4000706840214256
+       TS =        0.0007702109624012
 -------------------------------------
-        F =      -11.4008408949838849
+        F =      -11.4008408949838262
 
-IonicMinimize: Iter:   0  F: -11.400840894983885  |grad|_K:  0.000e+00  t[s]:      2.48
+IonicMinimize: Iter:   0  F: -11.400840894983826  |grad|_K:  0.000e+00  t[s]:      2.17
 IonicMinimize: Converged (|grad|_K<1.000000e-04).
 
 #--- Lowdin population analysis ---
@@ -328,5 +328,5 @@ Dumping 'aoHamiltonian' ... done
 Dumping 'sym' ... done
 Dumping 'kPts' ... done
 Dumping 'kMap' ... done
-End date and time: Mon Nov 16 13:46:01 2026  (Duration: 0-0:00:02.52)
+End date and time: Sun Dec 13 22:06:34 2026  (Duration: 0-0:00:02.21)
 Done!

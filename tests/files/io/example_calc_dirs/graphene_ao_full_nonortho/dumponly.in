@@ -19,5 +19,5 @@ symmetries none
 initial-state ../graphene_ao_full/$VAR
 band-projection-params no no
 dump-name $VAR
-dump End BandEigs BandProjections Fillings Kpoints AO
+dump End BandEigs BandProjections Fillings Kpoints AOmatrices
 dump-only

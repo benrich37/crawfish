@@ -1,4 +1,4 @@
-# Graphene, no-spin, 6x6x1 k-mesh, SG15 norm-conserving, 16 bands, ortho projections, with JDFTx's exact AO matrices (dump End AO): crawfish test fixture
+# Graphene, no-spin, 6x6x1 k-mesh, SG15 norm-conserving, 16 bands, ortho projections, with JDFTx's exact AO matrices (dump End AOmatrices): crawfish test fixture
 lattice \
     4.6487 -2.32435 0.0 \
     0.0 4.025892 0.0 \
@@ -18,4 +18,4 @@ electronic-minimize energyDiffThreshold 1e-9
 symmetries automatic
 band-projection-params yes no
 dump-name $VAR
-dump End BandEigs BandProjections Fillings Kpoints AO Symmetries
+dump End BandEigs BandProjections Fillings Kpoints AOmatrices Symmetries
