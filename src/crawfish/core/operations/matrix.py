@@ -802,7 +802,7 @@ def get_inv_sqrt_t_uv(s_t_uv: np.ndarray[COMPLEX_DTYPE]) -> np.ndarray[np.comple
     """Return S_t^(-1/2) for each state's Hermitian positive-definite S_t, in float64, shape (nstates, n, n).
 
     No eigenvalue cutoff, as in JDFTx's ortho projections (`invsqrt(psi ^ O(psi))` in dumpProjections), so it suits
-    the exact orbital overlap from `dump End AO` (ElecData.ao_s_t_uv), not band-space overlaps (los_projs_for_orbs).
+    the exact orbital overlap from `dump End AOmatrices` (ElecData.ao_s_t_uv), not band-space overlaps (los_projs_for_orbs).
     """
     eigs_tu, vecs_tuv = np.linalg.eigh(np.asarray(s_t_uv, dtype=np.complex128))
     return (vecs_tuv / np.sqrt(eigs_tu)[:, None, :]) @ vecs_tuv.conj().transpose(0, 2, 1)

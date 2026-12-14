@@ -46,6 +46,7 @@ from crawfish.io.data_parsing import (
     check_spintype_supported,
     get_spintype_from_outfile_filepath,
     get_ao_mat_tuv_from_file,
+    get_ao_h_lacks_exx_from_outfile_filepath,
 )
 from crawfish.utils.caching import CachedFunction, validate_cache_dir
 from crawfish.utils.typing import REAL_DTYPE, COMPLEX_DTYPE
@@ -762,7 +763,7 @@ class ElecData:
 
     """
     use_ao_matrices: If True (default) and the calculation directory holds JDFTx's `aoOverlap` and `aoHamiltonian`
-    files (`dump End AO`), the signed matrices (h_t_uv, s_t_uv) are the exact orbital matrices <phi|O|phi> and
+    files (`dump End AOmatrices`), the signed matrices (h_t_uv, s_t_uv) are the exact orbital matrices <phi|O|phi> and
     <phi|H|phi> (ao_s_t_uv, ao_h_t_uv) instead of sums over the computed bands, and the bands' coefficients come from
     the exact overlap. The basis is that of the projections: the Löwdin orbitals phi S^-1/2 for 'band-projection-params
     yes ...' or with los_orbs (H = S^-1/2 H_AO S^-1/2, S = 1, coefficients = those orbitals' projections), else the
@@ -770,6 +771,8 @@ class ElecData:
     bands are listed, and need no more bands than orbitals (notes/wannier_and_adaptive_basis.md, sections 6.2 and 10;
     notes/theory_audit.md, U1 and F14). Ultrasoft non-orthogonal projections still carry F13. Only for complex
     projections; the legacy matrices (legacy_matrices=True) and the band diagnostics stay band sums.
+    The files are ignored, with a warning, when the run's functional has exact exchange: JDFTx's aoHamiltonian leaves
+    it out, except in fixed-Hamiltonian runs, where it includes the bands' ACE operator.
     """
 
     @property
@@ -808,14 +811,14 @@ class ElecData:
     def ao_h_t_uv(self) -> np.ndarray[COMPLEX_DTYPE] | None:
         """Return JDFTx's exact orbital Hamiltonian <phi_u|H|phi_v> per state (`aoHamiltonian`), as ao_s_t_uv.
 
-        Not shifted by mu (norm_eigs_for_h only applies to h_t_uv). JDFTx leaves out exact exchange.
+        Not shifted by mu (norm_eigs_for_h only applies to h_t_uv). Hybrid functionals: see use_ao_matrices.
         """
         if self._ao_h_t_uv is None and self.aohamiltonianfile_filepath is not None:
             self._ao_h_t_uv = self._read_ao_mat_tuv(self.aohamiltonianfile_filepath)
         return self._ao_h_t_uv
 
     def _read_ao_mat_tuv(self, filepath: Path) -> np.ndarray[COMPLEX_DTYPE]:
-        """Read a `dump End AO` matrix into the conventions of proj_tju: i^l phase (F1), unfolded k-mesh (F5, F12)."""
+        """Read a `dump End AOmatrices` matrix into the conventions of proj_tju: i^l phase (F1), unfolded k-mesh (F5, F12)."""
         m_tuv = get_ao_mat_tuv_from_file(filepath, self.nstates_file, self.nproj)
         if not self.legacy_orbital_phase:
             # T_real = p T_raw, with p_u = i^l_u, means phi_real = conj(p) phi_raw, so M_real = p M_raw p^dag
@@ -831,7 +834,9 @@ class ElecData:
         """
         if self.jdftx:
             if self._infile is None:
-                self._infile = JDFTXInfile.from_file(self.calc_dir / f"{self.fprefix}in")
+                # pymatgen-core <= 2026.12.3 raises on `dump ... AOmatrices`, so warn and skip unknown tags instead
+                path = self.calc_dir / f"{self.fprefix}in"
+                self._infile = JDFTXInfile.from_str(path.read_text(), path_parent=self.calc_dir, skip_invalid_tags=True)
             return self._infile
 
     @property
@@ -1926,6 +1931,16 @@ class ElecData:
                 self._set_files_paths()
                 # Before the cache directory is made or pymatgen parses the outfile (finding F9)
                 check_spintype_supported(get_spintype_from_outfile_filepath(self.outfile_filepath))
+                if self.aohamiltonianfile_filepath is not None and get_ao_h_lacks_exx_from_outfile_filepath(
+                    self.outfile_filepath
+                ):
+                    warnings.warn(
+                        "Not using aoOverlap/aoHamiltonian: this run's functional has exact exchange, which JDFTx's "
+                        "aoHamiltonian leaves out (outside fixed-Hamiltonian runs). Pair spectra use band sums.",
+                        stacklevel=2,
+                    )
+                    # Before the cache stamp, so caches built from these files are cleared
+                    self.aooverlapfile_filepath = self.aohamiltonianfile_filepath = None
                 self._set_backup_files_paths()
                 self.alloc_elec_data()
         else:

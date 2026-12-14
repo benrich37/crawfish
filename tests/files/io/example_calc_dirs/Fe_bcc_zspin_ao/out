@@ -1,0 +1,392 @@
+
+*************** JDFTx 1.7.0 (git hash 19647f2f) ***************
+
+Start date and time: Sun Dec 13 22:10:53 2026
+Executable /Users/richb/Desktop/jdftx_hold/build_master/jdftx with command-line: -c 8 -i in -o out -d
+Running on hosts (process indices):  Bens-MacBook-Pro-4.local (0)
+Divided in process groups (process indices):  0 (0)
+Resource initialization completed at t[s]:      0.00
+Run totals: 1 processes, 8 threads, 0 GPUs
+
+
+Input parsed successfully to the following command list (including defaults):
+
+band-projection-params yes no
+basis kpoint-dependent
+converge-empty-states yes
+coords-type Lattice
+core-overlap-check vector
+coulomb-interaction Periodic
+davidson-band-ratio 1.1
+dump End State BandEigs BandProjections Fillings Kpoints AOmatrices
+dump-name $VAR
+elec-cutoff 20 100
+elec-eigen-algo Davidson
+elec-ex-corr gga-PBE
+elec-initial-magnetization 3.000000 no
+elec-n-bands 20 1
+elec-smearing Fermi 0.01
+electronic-minimize  \
+	dirUpdateScheme      FletcherReeves \
+	linminMethod         DirUpdateRecommended \
+	nIterations          100 \
+	history              15 \
+	knormThreshold       0 \
+	maxThreshold         no \
+	energyDiffThreshold  1e-09 \
+	nEnergyDiff          2 \
+	convergeAll          no \
+	alphaTstart          1 \
+	alphaTmin            1e-10 \
+	updateTestStepSize   yes \
+	alphaTreduceFactor   0.1 \
+	alphaTincreaseFactor 3 \
+	nAlphaAdjustMax      3 \
+	wolfeEnergy          0.0001 \
+	wolfeGradient        0.9 \
+	abortOnFailedStep    no \
+	fdTest               no
+exchange-regularization WignerSeitzTruncated
+fluid None
+fluid-ex-corr lda-TF lda-PZ
+fluid-gummel-loop 10 1.000000e-05
+fluid-minimize  \
+	dirUpdateScheme      PolakRibiere \
+	linminMethod         DirUpdateRecommended \
+	nIterations          100 \
+	history              15 \
+	knormThreshold       0 \
+	maxThreshold         no \
+	energyDiffThreshold  0 \
+	nEnergyDiff          2 \
+	convergeAll          no \
+	alphaTstart          1 \
+	alphaTmin            1e-10 \
+	updateTestStepSize   yes \
+	alphaTreduceFactor   0.1 \
+	alphaTincreaseFactor 3 \
+	nAlphaAdjustMax      3 \
+	wolfeEnergy          0.0001 \
+	wolfeGradient        0.9 \
+	abortOnFailedStep    no \
+	fdTest               no
+fluid-solvent H2O 55.338 ScalarEOS \
+	epsBulk 78.4 \
+	pMol 0.92466 \
+	epsInf 1.77 \
+	Pvap 1.06736e-10 \
+	sigmaBulk 4.62e-05 \
+	Rvdw 2.61727 \
+	Res 1.42 \
+	tauNuc 343133 \
+	poleEl 15 7 1
+forces-output-coords Positions
+ion Fe   0.000000000000000   0.000000000000000   0.000000000000000 0
+ion-species /Users/richb/Desktop/jdftx_hold/build_master/pseudopotentials/GBRV/fe_pbe_v1.5.uspp
+ion-width 0
+ionic-minimize  \
+	dirUpdateScheme      L-BFGS \
+	linminMethod         DirUpdateRecommended \
+	nIterations          0 \
+	history              15 \
+	knormThreshold       0.0001 \
+	maxThreshold         no \
+	energyDiffThreshold  1e-06 \
+	nEnergyDiff          2 \
+	convergeAll          no \
+	alphaTstart          1 \
+	alphaTmin            1e-10 \
+	updateTestStepSize   yes \
+	alphaTreduceFactor   0.1 \
+	alphaTincreaseFactor 3 \
+	nAlphaAdjustMax      3 \
+	wolfeEnergy          0.0001 \
+	wolfeGradient        0.9 \
+	abortOnFailedStep    no \
+	fdTest               no
+kpoint   0.000000000000   0.000000000000   0.000000000000  1.00000000000000
+kpoint-folding 2 2 2 
+latt-move-scale 1 1 1
+latt-scale 1 1 1 
+lattice  \
+	  -2.710000000000000    2.710000000000000    2.710000000000000  \
+	   2.710000000000000   -2.710000000000000    2.710000000000000  \
+	   2.710000000000000    2.710000000000000   -2.710000000000000 
+lattice-minimize  \
+	dirUpdateScheme      L-BFGS \
+	linminMethod         DirUpdateRecommended \
+	nIterations          0 \
+	history              15 \
+	knormThreshold       0 \
+	maxThreshold         no \
+	energyDiffThreshold  1e-06 \
+	nEnergyDiff          2 \
+	convergeAll          no \
+	alphaTstart          1 \
+	alphaTmin            1e-10 \
+	updateTestStepSize   yes \
+	alphaTreduceFactor   0.1 \
+	alphaTincreaseFactor 3 \
+	nAlphaAdjustMax      3 \
+	wolfeEnergy          0.0001 \
+	wolfeGradient        0.9 \
+	abortOnFailedStep    no \
+	fdTest               no
+lcao-params -1 1e-06 0.01
+pcm-variant GLSSA13
+perturb-minimize  \
+	nIterations            0 \
+	algorithm              MINRES \
+	residualTol            0.0001 \
+	residualDiffThreshold  0.0001 \
+	CGBypass               no \
+	recomputeResidual      no
+spintype z-spin
+subspace-rotation-factor 1 yes
+symmetries none
+symmetry-threshold 0.0001
+
+
+Applied RMS atom displacement 0 bohrs to make symmetries exact.
+
+---------- Initializing the Grid ----------
+R = 
+[        -2.71         2.71         2.71  ]
+[         2.71        -2.71         2.71  ]
+[         2.71         2.71        -2.71  ]
+unit cell volume = 79.61
+G =
+[ -2.09176e-17    1.15926    1.15926  ]
+[    1.15926 -2.09176e-17    1.15926  ]
+[    1.15926    1.15926 -2.09176e-17  ]
+Minimum fftbox size, Smin = [  24  24  24  ]
+Chosen fftbox size, S = [  24  24  24  ]
+
+---------- Initializing tighter grid for wavefunction operations ----------
+R = 
+[        -2.71         2.71         2.71  ]
+[         2.71        -2.71         2.71  ]
+[         2.71         2.71        -2.71  ]
+unit cell volume = 79.61
+G =
+[ -2.09176e-17    1.15926    1.15926  ]
+[    1.15926 -2.09176e-17    1.15926  ]
+[    1.15926    1.15926 -2.09176e-17  ]
+Minimum fftbox size, Smin = [  20  20  20  ]
+Chosen fftbox size, S = [  20  20  20  ]
+
+---------- Exchange Correlation functional ----------
+Initalized PBE GGA exchange.
+Initalized PBE GGA correlation.
+
+---------- Setting up pseudopotentials ----------
+Width of ionic core gaussian charges (only for fluid interactions / plotting) set to 0
+
+Reading pseudopotential file '/Users/richb/Desktop/jdftx_hold/build_master/pseudopotentials/GBRV/fe_pbe_v1.5.uspp':
+  Title: Fe.  Created by USPP 7.3.6 on 15-6-15
+  Reference state energy: -124.316937.  16 valence electrons in orbitals:
+    |300>  occupation: 2  eigenvalue: -4.008817
+    |310>  occupation: 6  eigenvalue: -2.753096
+    |320>  occupation: 5  eigenvalue: -0.791264
+    |400>  occupation: 2  eigenvalue: -0.516384
+    |410>  occupation: 0  eigenvalue: -0.312222
+  lMax: 2  lLocal: 3  QijEcut: 6
+  6 projectors sampled on a log grid with 607 points:
+    l: 0  eig: -4.008819  rCut: 1.55
+    l: 0  eig: -0.516386  rCut: 1.55
+    l: 1  eig: -2.753096  rCut: 1.55
+    l: 1  eig: -0.312226  rCut: 1.55
+    l: 2  eig: -0.791264  rCut: 1.65
+    l: 2  eig: -0.450000  rCut: 1.65
+  Partial core density with radius 0.65
+  Transforming core density to a uniform radial grid of dG=0.02 with 2415 points.
+  Transforming local potential to a uniform radial grid of dG=0.02 with 2415 points.
+  Transforming nonlocal projectors to a uniform radial grid of dG=0.02 with 432 points.
+  Transforming density augmentations to a uniform radial grid of dG=0.02 with 2415 points.
+  Transforming atomic orbitals to a uniform radial grid of dG=0.02 with 432 points.
+  Core radius for overlap checks: 1.65 bohrs.
+
+Initialized 1 species with 1 total atoms.
+
+Folded 1 k-points by 2x2x2 to 8 k-points.
+
+---------- Setting up k-points, bands, fillings ----------
+No reducable k-points. 
+Computing the number of bands and number of electrons
+Calculating initial fillings.
+nElectrons:  16.000000   nBands: 20   nStates: 16
+
+----- Setting up reduced wavefunction bases (one per k-point) -----
+average nbasis = 341.375 , ideal nbasis = 340.100
+
+---------- Setting up ewald sum ----------
+Optimum gaussian width for ewald sums = 1.692065 bohr.
+Real space sum over 2197 unit cells with max indices [  6  6  6  ]
+Reciprocal space sum over 2197 terms with max indices [  6  6  6  ]
+
+---------- Allocating electronic variables ----------
+Initializing wave functions:  linear combination of atomic orbitals
+Note: number of bands (20) exceeds available atomic orbitals (13)
+Fe pseudo-atom occupations:   s ( 2 0 )  p ( 6 0 )  d ( 8 )
+	FillingsUpdate:  mu: +1.372726678  nElectrons: 16.000000  magneticMoment: [ Abs: 1.69411  Tot: +1.69411 ]
+LCAOMinimize: Iter:   0  F: -119.6702520459247694  |grad|_K:  2.774e-02  alpha:  1.000e+00
+	FillingsUpdate:  mu: +1.363763404  nElectrons: 16.000000  magneticMoment: [ Abs: 1.94266  Tot: +1.94266 ]
+LCAOMinimize: Iter:   1  F: -120.7988697012310695  |grad|_K:  2.819e-02  alpha:  1.965e-01  linmin: -2.061e-01  cgtest:  7.420e-01  t[s]:      0.38
+LCAOMinimize: 	Wrong curvature in test step, increasing alphaT to 5.895623e-01.
+	FillingsUpdate:  mu: +1.341888929  nElectrons: 16.000000  magneticMoment: [ Abs: 1.96276  Tot: +1.96275 ]
+LCAOMinimize: Iter:   2  F: -122.5375784217757342  |grad|_K:  2.763e-02  alpha: -3.633e-01  linmin: -3.344e-01  cgtest:  5.938e-01  t[s]:      0.44
+	FillingsUpdate:  mu: +0.954956489  nElectrons: 16.000000  magneticMoment: [ Abs: 2.40673  Tot: +2.40673 ]
+LCAOMinimize: Iter:   3  F: -124.1634597209137212  |grad|_K:  1.728e-02  alpha:  1.537e-01  linmin: -2.124e-01  cgtest:  3.771e-01  t[s]:      0.50
+	FillingsUpdate:  mu: +0.661196886  nElectrons: 16.000000  magneticMoment: [ Abs: 2.80687  Tot: +2.80687 ]
+LCAOMinimize: Iter:   4  F: -124.3249713803058256  |grad|_K:  1.837e-03  alpha:  7.898e-02  linmin:  1.328e-01  cgtest: -1.310e-01  t[s]:      0.56
+LCAOMinimize: 	Predicted alpha/alphaT>3.000000, increasing alphaT to 2.369348e-01.
+LCAOMinimize: 	Predicted alpha/alphaT>3.000000, increasing alphaT to 7.108044e-01.
+	FillingsUpdate:  mu: +0.664414000  nElectrons: 16.000000  magneticMoment: [ Abs: 3.11165  Tot: +3.11165 ]
+LCAOMinimize: Iter:   5  F: -124.3329335838283072  |grad|_K:  7.458e-04  alpha:  9.202e-01  linmin: -6.999e-02  cgtest:  1.009e+00  t[s]:      0.66
+LCAOMinimize: Encountered beta<0, resetting CG.
+	FillingsUpdate:  mu: +0.675841130  nElectrons: 16.000000  magneticMoment: [ Abs: 3.20003  Tot: +3.20003 ]
+LCAOMinimize: Iter:   6  F: -124.3333902056403701  |grad|_K:  5.191e-04  alpha:  2.992e-01  linmin:  7.186e-02  cgtest: -1.591e-01  t[s]:      0.72
+LCAOMinimize: 	Predicted alpha/alphaT>3.000000, increasing alphaT to 8.976716e-01.
+	FillingsUpdate:  mu: +0.671407525  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38379  Tot: +3.38379 ]
+LCAOMinimize: Iter:   7  F: -124.3341607610410335  |grad|_K:  9.745e-05  alpha:  1.033e+00  linmin:  2.717e-02  cgtest: -6.453e-02  t[s]:      0.80
+	FillingsUpdate:  mu: +0.670297536  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38633  Tot: +3.38633 ]
+LCAOMinimize: Iter:   8  F: -124.3341788014859475  |grad|_K:  7.518e-05  alpha:  6.052e-01  linmin: -1.348e-03  cgtest:  1.040e-01  t[s]:      0.87
+	FillingsUpdate:  mu: +0.671176739  nElectrons: 16.000000  magneticMoment: [ Abs: 3.39017  Tot: +3.39017 ]
+LCAOMinimize: Iter:   9  F: -124.3341838170622822  |grad|_K:  1.971e-05  alpha:  2.768e-01  linmin:  8.250e-04  cgtest: -4.551e-02  t[s]:      0.93
+LCAOMinimize: 	Predicted alpha/alphaT>3.000000, increasing alphaT to 8.304958e-01.
+	FillingsUpdate:  mu: +0.671055274  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38749  Tot: +3.38749 ]
+LCAOMinimize: Iter:  10  F: -124.3341849466420825  |grad|_K:  6.431e-06  alpha:  9.103e-01  linmin:  2.653e-03  cgtest:  1.509e-02  t[s]:      1.01
+	FillingsUpdate:  mu: +0.671153999  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38711  Tot: +3.38711 ]
+LCAOMinimize: Iter:  11  F: -124.3341850088800271  |grad|_K:  5.888e-06  alpha:  4.730e-01  linmin:  6.400e-05  cgtest:  5.588e-03  t[s]:      1.07
+	FillingsUpdate:  mu: +0.671090542  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38568  Tot: +3.38568 ]
+LCAOMinimize: Iter:  12  F: -124.3341850718641837  |grad|_K:  2.468e-06  alpha:  5.682e-01  linmin:  1.388e-03  cgtest: -1.567e-02  t[s]:      1.14
+LCAOMinimize: Converged (|Delta F|<1.000000e-06 for 2 iters).
+
+
+---- Citations for features of the code used in this run ----
+
+   Software package:
+      R. Sundararaman, K. Letchworth-Weaver, K.A. Schwarz, D. Gunceler, Y. Ozhabes and T.A. Arias, 'JDFTx: software for joint density-functional theory', SoftwareX 6, 278 (2017)
+
+   gga-PBE exchange-correlation functional:
+      J.P. Perdew, K. Burke and M. Ernzerhof, Phys. Rev. Lett. 77, 3865 (1996)
+
+   Pseudopotentials:
+      KF Garrity, JW Bennett, KM Rabe and D Vanderbilt, Comput. Mater. Sci. 81, 446 (2014)
+
+   Total energy minimization with Auxiliary Hamiltonian:
+      C. Freysoldt, S. Boeck, and J. Neugebauer, Phys. Rev. B 79, 241103(R) (2009)
+
+This list may not be complete. Please suggest additional citations or
+report any other bugs at https://github.com/shankar1729/jdftx/issues
+
+Initialization completed successfully at t[s]:      1.16
+
+
+-------- Electronic minimization -----------
+	FillingsUpdate:  mu: +0.671090542  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38568  Tot: +3.38568 ]
+ElecMinimize: Iter:   0  F: -124.334185071864155  |grad|_K:  4.979e-04  alpha:  1.000e+00
+	FillingsUpdate:  mu: +0.653476631  nElectrons: 16.000000  magneticMoment: [ Abs: 3.38564  Tot: +3.38564 ]
+	SubspaceRotationAdjust: set factor to 0.747
+ElecMinimize: Iter:   1  F: -124.341498839565858  |grad|_K:  2.914e-04  alpha:  2.610e-01  linmin:  1.153e-05  t[s]:      1.33
+	FillingsUpdate:  mu: +0.669295399  nElectrons: 16.000000  magneticMoment: [ Abs: 3.45060  Tot: +3.45060 ]
+	SubspaceRotationAdjust: set factor to 0.582
+ElecMinimize: Iter:   2  F: -124.344070742190524  |grad|_K:  9.962e-05  alpha:  2.693e-01  linmin: -6.517e-05  t[s]:      1.43
+	FillingsUpdate:  mu: +0.671063738  nElectrons: 16.000000  magneticMoment: [ Abs: 3.45556  Tot: +3.45556 ]
+	SubspaceRotationAdjust: set factor to 0.656
+ElecMinimize: Iter:   3  F: -124.344619589596050  |grad|_K:  7.172e-05  alpha:  4.846e-01  linmin:  5.971e-05  t[s]:      1.54
+	FillingsUpdate:  mu: +0.667202026  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44969  Tot: +3.44969 ]
+	SubspaceRotationAdjust: set factor to 0.855
+ElecMinimize: Iter:   4  F: -124.344798026323957  |grad|_K:  4.818e-05  alpha:  3.223e-01  linmin:  9.770e-06  t[s]:      1.65
+	FillingsUpdate:  mu: +0.666307201  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44686  Tot: +3.44686 ]
+	SubspaceRotationAdjust: set factor to 1.02
+ElecMinimize: Iter:   5  F: -124.344921501761874  |grad|_K:  3.998e-05  alpha:  4.831e-01  linmin:  2.876e-05  t[s]:      1.75
+	FillingsUpdate:  mu: +0.668192997  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44999  Tot: +3.44999 ]
+	SubspaceRotationAdjust: set factor to 1.1
+ElecMinimize: Iter:   6  F: -124.344966949615753  |grad|_K:  2.520e-05  alpha:  2.613e-01  linmin: -9.370e-07  t[s]:      1.86
+	FillingsUpdate:  mu: +0.668580133  nElectrons: 16.000000  magneticMoment: [ Abs: 3.45106  Tot: +3.45106 ]
+	SubspaceRotationAdjust: set factor to 1.38
+ElecMinimize: Iter:   7  F: -124.344989974145690  |grad|_K:  1.598e-05  alpha:  3.218e-01  linmin:  1.363e-05  t[s]:      1.96
+	FillingsUpdate:  mu: +0.668146762  nElectrons: 16.000000  magneticMoment: [ Abs: 3.45002  Tot: +3.45002 ]
+	SubspaceRotationAdjust: set factor to 1.37
+ElecMinimize: Iter:   8  F: -124.344997941400791  |grad|_K:  1.331e-05  alpha:  2.790e-01  linmin:  6.896e-06  t[s]:      2.07
+	FillingsUpdate:  mu: +0.668524403  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44978  Tot: +3.44978 ]
+	SubspaceRotationAdjust: set factor to 1.98
+ElecMinimize: Iter:   9  F: -124.345003909590957  |grad|_K:  8.595e-06  alpha:  3.016e-01  linmin:  7.256e-06  t[s]:      2.18
+	FillingsUpdate:  mu: +0.668667449  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44917  Tot: +3.44917 ]
+	SubspaceRotationAdjust: set factor to 2.35
+ElecMinimize: Iter:  10  F: -124.345005849000557  |grad|_K:  5.952e-06  alpha:  2.362e-01  linmin: -2.946e-07  t[s]:      2.29
+	FillingsUpdate:  mu: +0.668408510  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44791  Tot: +3.44791 ]
+	SubspaceRotationAdjust: set factor to 1.88
+ElecMinimize: Iter:  11  F: -124.345006647757145  |grad|_K:  4.416e-06  alpha:  2.006e-01  linmin: -6.325e-07  t[s]:      2.40
+	FillingsUpdate:  mu: +0.668474878  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44754  Tot: +3.44754 ]
+	SubspaceRotationAdjust: set factor to 2.51
+ElecMinimize: Iter:  12  F: -124.345007211256501  |grad|_K:  2.888e-06  alpha:  2.567e-01  linmin: -1.461e-06  t[s]:      2.50
+	FillingsUpdate:  mu: +0.668509983  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44751  Tot: +3.44751 ]
+	SubspaceRotationAdjust: set factor to 2.33
+ElecMinimize: Iter:  13  F: -124.345007466888219  |grad|_K:  2.012e-06  alpha:  2.723e-01  linmin:  1.257e-06  t[s]:      2.61
+	FillingsUpdate:  mu: +0.668440213  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44744  Tot: +3.44744 ]
+	SubspaceRotationAdjust: set factor to 2.92
+ElecMinimize: Iter:  14  F: -124.345007556656128  |grad|_K:  1.385e-06  alpha:  1.972e-01  linmin:  5.312e-07  t[s]:      2.71
+	FillingsUpdate:  mu: +0.668477636  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44765  Tot: +3.44765 ]
+	SubspaceRotationAdjust: set factor to 2.56
+ElecMinimize: Iter:  15  F: -124.345007597580278  |grad|_K:  8.308e-07  alpha:  1.899e-01  linmin:  9.178e-07  t[s]:      2.82
+	FillingsUpdate:  mu: +0.668464158  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44776  Tot: +3.44776 ]
+	SubspaceRotationAdjust: set factor to 2.72
+ElecMinimize: Iter:  16  F: -124.345007616572147  |grad|_K:  5.536e-07  alpha:  2.451e-01  linmin:  9.176e-07  t[s]:      2.93
+	FillingsUpdate:  mu: +0.668464129  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44787  Tot: +3.44787 ]
+	SubspaceRotationAdjust: set factor to 3.82
+ElecMinimize: Iter:  17  F: -124.345007626401269  |grad|_K:  3.921e-07  alpha:  2.857e-01  linmin:  1.257e-06  t[s]:      3.04
+	FillingsUpdate:  mu: +0.668469108  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44792  Tot: +3.44792 ]
+	SubspaceRotationAdjust: set factor to 4.66
+ElecMinimize: Iter:  18  F: -124.345007630665791  |grad|_K:  2.561e-07  alpha:  2.473e-01  linmin: -3.622e-07  t[s]:      3.15
+	FillingsUpdate:  mu: +0.668463986  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44789  Tot: +3.44789 ]
+	SubspaceRotationAdjust: set factor to 4.63
+ElecMinimize: Iter:  19  F: -124.345007632116975  |grad|_K:  1.955e-07  alpha:  1.970e-01  linmin:  1.048e-06  t[s]:      3.26
+	FillingsUpdate:  mu: +0.668471781  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44788  Tot: +3.44788 ]
+	SubspaceRotationAdjust: set factor to 3.74
+ElecMinimize: Iter:  20  F: -124.345007632590011  |grad|_K:  1.547e-07  alpha:  1.110e-01  linmin:  1.963e-06  t[s]:      3.37
+	FillingsUpdate:  mu: +0.668467926  nElectrons: 16.000000  magneticMoment: [ Abs: 3.44784  Tot: +3.44784 ]
+	SubspaceRotationAdjust: set factor to 3.79
+ElecMinimize: Iter:  21  F: -124.345007632976078  |grad|_K:  8.844e-08  alpha:  1.420e-01  linmin: -1.474e-06  t[s]:      3.47
+ElecMinimize: Converged (|Delta F|<1.000000e-09 for 2 iters).
+Setting wave functions to eigenvectors of Hamiltonian
+Converging empty states (this may take a while): |deigs|: 1.531e-02
+
+# Ionic positions in lattice coordinates:
+ion Fe   0.000000000000000   0.000000000000000   0.000000000000000 0
+
+# Forces in Lattice coordinates:
+force Fe   0.000001592256242  -0.000000738811535   0.000000572768064 0
+
+# Energy components:
+   Eewald =      -85.9449965935615552
+       EH =       33.9586525099154883
+     Eloc =      -96.9051087169615073
+      Enl =       18.6626457187612615
+      Exc =      -14.6620812378853014
+ Exc_core =        0.7854022141719490
+       KE =       19.7701278826882003
+-------------------------------------
+     Etot =     -124.3353582228714629
+       TS =        0.0096494101046119
+-------------------------------------
+        F =     -124.3450076329760776
+
+IonicMinimize: Iter:   0  F: -124.345007632976078  |grad|_K:  0.000e+00  t[s]:      5.01
+IonicMinimize: Converged (|grad|_K<1.000000e-04).
+
+#--- Lowdin population analysis ---
+# oxidation-state Fe +0.095
+# magnetic-moments Fe +3.463
+
+
+Dumping 'fillings' ... done
+Dumping 'wfns' ... done
+Dumping 'eigenvals' ... done
+Dumping 'bandProjections' ... done
+Dumping 'aoOverlap' ... done
+Dumping 'aoHamiltonian' ... done
+Dumping 'kPts' ... done
+End date and time: Sun Dec 13 22:10:58 2026  (Duration: 0-0:00:05.16)
+Done!
