@@ -92,7 +92,7 @@ where $M = H$ for **pCOHP** (negative = bonding), $M = S$ for **pCOOP**, $M = 2D
 **Which periodic image** of the second atom is meant is set by the `image` argument of every pair function. JDFTx's Bloch sums are $\phi_{\mu k} = \sum_R e^{ik\cdot R}\phi_\mu(r-\tau_\mu-R)$, with $\tau$ the atom positions exactly as JDFTx used them. The image of atom $b$ at $\tau_b+R$ (R in lattice vectors) therefore enters through
 
 $$
-M_{\mu\nu}(t) \thickspace\to \thickspace M_{\mu\nu}(R)\thinspace e^{2\pi i k_t\cdot R}, \qquad M_{\mu\nu}(R) = \frac{\sum_{t\in s} w_t\thinspace e^{-2\pi i k_t\cdot R} M_{\mu\nu}(t)}{\sum_{t\in s} w_t}
+M_{\mu\nu}(t) \to M_{\mu\nu}(R)\thinspace e^{2\pi i k_t\cdot R}, \qquad M_{\mu\nu}(R) = \frac{\sum_{t\in s} w_t\thinspace e^{-2\pi i k_t\cdot R} M_{\mu\nu}(t)}{\sum_{t\in s} w_t}
 $$
 
 for each spin channel $s$.
