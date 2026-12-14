@@ -46,6 +46,7 @@ from crawfish.io.data_parsing import (
     check_spintype_supported,
     get_spintype_from_outfile_filepath,
     get_ao_mat_tuv_from_file,
+    get_ao_h_lacks_exx_from_outfile_filepath,
 )
 from crawfish.utils.caching import CachedFunction, validate_cache_dir
 from crawfish.utils.typing import REAL_DTYPE, COMPLEX_DTYPE
@@ -770,6 +771,8 @@ class ElecData:
     bands are listed, and need no more bands than orbitals (notes/wannier_and_adaptive_basis.md, sections 6.2 and 10;
     notes/theory_audit.md, U1 and F14). Ultrasoft non-orthogonal projections still carry F13. Only for complex
     projections; the legacy matrices (legacy_matrices=True) and the band diagnostics stay band sums.
+    The files are ignored, with a warning, when the run's functional has exact exchange: JDFTx's aoHamiltonian leaves
+    it out, except in fixed-Hamiltonian runs, where it includes the bands' ACE operator.
     """
 
     @property
@@ -808,7 +811,7 @@ class ElecData:
     def ao_h_t_uv(self) -> np.ndarray[COMPLEX_DTYPE] | None:
         """Return JDFTx's exact orbital Hamiltonian <phi_u|H|phi_v> per state (`aoHamiltonian`), as ao_s_t_uv.
 
-        Not shifted by mu (norm_eigs_for_h only applies to h_t_uv). JDFTx leaves out exact exchange.
+        Not shifted by mu (norm_eigs_for_h only applies to h_t_uv). Hybrid functionals: see use_ao_matrices.
         """
         if self._ao_h_t_uv is None and self.aohamiltonianfile_filepath is not None:
             self._ao_h_t_uv = self._read_ao_mat_tuv(self.aohamiltonianfile_filepath)
@@ -1928,6 +1931,16 @@ class ElecData:
                 self._set_files_paths()
                 # Before the cache directory is made or pymatgen parses the outfile (finding F9)
                 check_spintype_supported(get_spintype_from_outfile_filepath(self.outfile_filepath))
+                if self.aohamiltonianfile_filepath is not None and get_ao_h_lacks_exx_from_outfile_filepath(
+                    self.outfile_filepath
+                ):
+                    warnings.warn(
+                        "Not using aoOverlap/aoHamiltonian: this run's functional has exact exchange, which JDFTx's "
+                        "aoHamiltonian leaves out (outside fixed-Hamiltonian runs). Pair spectra use band sums.",
+                        stacklevel=2,
+                    )
+                    # Before the cache stamp, so caches built from these files are cleared
+                    self.aooverlapfile_filepath = self.aohamiltonianfile_filepath = None
                 self._set_backup_files_paths()
                 self.alloc_elec_data()
         else:

@@ -123,3 +123,29 @@ def test_zspin_ipcohp_is_the_band_sum_limit():
     _, icohp = get_ipcohp(_get_edata(fe_zspin_dir), idcs1=0, idcs2=0, image=(1, 0, 0), use_cache=False)
     # Nearest-neighbour bond; band sums of the same calculation with 20, 30, 60 bands give -0.25475, -0.25362, -0.25380
     assert icohp[-1] == pytest.approx(-0.25384, abs=1e-4)
+
+
+def test_hybrid_functional_falls_back_to_band_sums(tmp_path):
+    """JDFTx's aoHamiltonian leaves out exact exchange (outside fixed-H runs), so hybrid runs use band sums."""
+    import shutil
+
+    from crawfish.io.data_parsing import get_ao_h_lacks_exx_from_outfile_filepath
+
+    calc_dir = shutil.copytree(full_dir, tmp_path / "calc", ignore=shutil.ignore_patterns(".crawfish_cache"))
+    out = calc_dir / "out"
+    assert not get_ao_h_lacks_exx_from_outfile_filepath(out)
+    text = out.read_text()
+    pbe = "Initalized PBE GGA correlation.\n"
+    # A comparison functional's exact exchange (a later section) doesn't count
+    out.write_text(text.replace(pbe, pbe + "\n---------- Auxiliary functionals for error estimation ----------\n"
+                                "Will include 0.25 x exact exchange.\n"))
+    assert not get_ao_h_lacks_exx_from_outfile_filepath(out)
+    out.write_text(text.replace(pbe, pbe + "Will include 0.25 x exact exchange.\n"))  # as JDFTx logs hyb-PBE0
+    assert get_ao_h_lacks_exx_from_outfile_filepath(out)
+    with pytest.warns(UserWarning, match="exact exchange"):
+        edata = _get_edata(calc_dir)
+    assert not edata.ao_matrices_used and edata.ao_h_t_uv is None
+    # Fixed-Hamiltonian runs include the bands' ACE operator, and JDFTx says so
+    ace = "WARNING: aoHamiltonian includes exact exchange only within the span of the bands (ACE representation).\n"
+    out.write_text(out.read_text().replace("Dumping 'aoOverlap'", ace + "Dumping 'aoOverlap'"))
+    assert not get_ao_h_lacks_exx_from_outfile_filepath(out)

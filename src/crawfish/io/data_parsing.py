@@ -56,6 +56,28 @@ def get_spintype_from_outfile_filepath(outfile_filepath: str | Path, slice_idx=-
     return text.strip().split()[1]
 
 
+def get_ao_h_lacks_exx_from_outfile_filepath(outfile_filepath: str | Path, slice_idx=-1) -> bool:
+    r"""Return True if the main functional has exact exchange that JDFTx's aoHamiltonian leaves out.
+
+    JDFTx's `dump AOmatrices` omits exact exchange from aoHamiltonian, except in fixed-Hamiltonian runs, where it
+    includes the bands' ACE operator and says so. The functional is read from the run itself, so this also covers AO
+    files from a dump-only restart logged to another file. Comparison functionals (elec-ex-corr-compare) don't count.
+
+    Parameters
+    ----------
+    outfile_filepath : str | Path
+        Path to output file.
+    slice_idx : int
+        Relevant slice of out file.
+    r"""
+    outfile = read_file(outfile_filepath)
+    start, end = get_outfile_slice_bounds(outfile, slice_idx=slice_idx)
+    text = "".join(outfile[start:end])
+    # JDFTx logs "Will include <scale> x [screened] exact exchange" in the main functional's section only
+    main_xc = text.split("---------- Exchange Correlation functional ----------")[-1].split("\n----------")[0]
+    return "Will include" in main_xc and "exact exchange only within the span of the bands" not in text
+
+
 def get_nspin_from_outfile_filepath(outfile_filepath: str | Path, slice_idx=-1) -> int:
     r"""Get number of spins from out file.
 

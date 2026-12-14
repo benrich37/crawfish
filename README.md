@@ -55,7 +55,7 @@ JDFTx writes its `fillings` file in $[0, 2]$ for `no-spin` calculations, so craw
    - With ortho projections or `los_orbs=True`, the basis is the exact Löwdin orbitals $\phi S^{-1/2}$: $C=T$ (projections onto those orbitals), $H=S^{-1/2}H_{AO}S^{-1/2}$ and $S=1$.
    - With `band-projection-params no no` and `los_orbs=False`, it is the bare orbitals: $C=S^{-1}T$, $H=H_{AO}$ and $S=S_{AO}$.
 
-   Pair spectra then stop depending on `elec-n-bands`: each computed band's coefficients are exact, and the bands no longer need to span the orbitals. In graphene (SG15, 6x6x1 mesh, 16 bands) the C–C IpCOHP is −0.545 Ha, against −0.468 Ha from band sums. For gas-phase N2, band sums are still about 20% short at 80 bands (`notes/wannier_and_adaptive_basis.md`, section 10.4). `edata.ao_matrices_used` reports whether the matrices were applied, and the setting is part of the cache key.
+   Pair spectra then stop depending on `elec-n-bands`: each computed band's coefficients are exact, and the bands no longer need to span the orbitals. In graphene (SG15, 6x6x1 mesh, 16 bands) the C–C IpCOHP is −0.545 Ha, against −0.468 Ha from band sums. For gas-phase N2, band sums are still about 20% short at 80 bands (`notes/wannier_and_adaptive_basis.md`, section 10.4). `edata.ao_matrices_used` reports whether the matrices were applied, and the setting is part of the cache key. With a hybrid functional, crawfish ignores the files and warns: JDFTx's `aoHamiltonian` leaves out exact exchange, except in fixed-Hamiltonian runs.
 
 ### Provided analysis techniques
 
