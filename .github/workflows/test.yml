@@ -31,10 +31,10 @@ permissions:
 
 jobs:
   test:
-    name: ${{ matrix.config.os }} py${{ matrix.config.python }}${{ matrix.config.stock && ' (stock pymatgen-core)' || '' }}
+    name: ${{ matrix.config.os }} py${{ matrix.config.python }}
     defaults:
       run:
-        shell: bash # the install step uses bash syntax, also on Windows
+        shell: bash # the same shell on every OS, Windows included
     strategy:
       fail-fast: false
       matrix:
@@ -49,16 +49,8 @@ jobs:
             python: "3.12" # lowest Python that pymatgen-core supports
           - os: ubuntu-latest
             python: "3.14" # highest Python that pymatgen-core supports
-          # Released pymatgen-core from PyPI. Its install fails until PyPI has a release newer than 2026.10.31
-          # (the first with materialsproject/pymatgen-core #319-#324, merged 2026-11-25), so it does not fail
-          # the run. When it turns green, pin that release in pyproject.toml and delete this job and the
-          # override in the install step.
-          - os: ubuntu-latest
-            python: "3.13"
-            stock: true
 
     runs-on: ${{ matrix.config.os }}
-    continue-on-error: ${{ matrix.config.stock == true }}
     timeout-minutes: 30
     steps:
       - name: Check out repo
@@ -71,14 +63,8 @@ jobs:
           activate-environment: true # later steps run in this venv
 
       - name: Install crawfish and dependencies via uv
-        env:
-          # pyproject.toml asks for a pymatgen-core newer than the latest PyPI release. Every job but the
-          # stock one takes it from upstream main instead.
-          OVERRIDE: ${{ !matrix.config.stock && 'pymatgen-core @ git+https://github.com/materialsproject/pymatgen-core.git' || '' }}
-        run: |
-          echo "$OVERRIDE" > uv-overrides.txt
-          # Editable: crawfish.utils.testing finds tests/files relative to the source tree.
-          uv pip install -e . pytest --overrides uv-overrides.txt
+        # Editable: crawfish.utils.testing finds tests/files relative to the source tree.
+        run: uv pip install -e . pytest
 
       - name: pytest
         run: pytest tests --color=yes

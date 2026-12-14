@@ -19,11 +19,7 @@ dependencies = [
     "numba>=0.55",
     "scipy",
     "ase>=3.23.0",
-    # crawfish needs the JDFTx IO of pymatgen-core PRs 319-324 (merged 2026-11-25), which the latest PyPI
-    # release (2026.10.31) lacks, and PyPI accepts no git URL here. This takes anything newer: the next
-    # release, or a build of GitHub main (2026.10.31.post1.dev..., which ">2026.10.31" would refuse).
-    # Switch to "pymatgen-core>=<release>" once that release exists.
-    "pymatgen-core>=2026.10.31,!=2026.10.31",
+    "pymatgen-core>=2026.12.3",  # first release with the JDFTx IO of pymatgen-core PRs 319-324
     "libtetrabz>=0.1.1",
 ]
 
